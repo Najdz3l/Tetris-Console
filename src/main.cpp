@@ -1,7 +1,10 @@
-#include <iostream>
+#include "Game.h"
+#include "Renderer.h"
 
 int main()
 {
-    std::cout << "Hello, World!" << std::endl;
+    Game game;
+    Renderer renderer;
+    renderer.draw(game);
     return 0;
 }

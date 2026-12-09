@@ -7,6 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_executable(tetris
     src/main.cpp
     src/Game.cpp
+    src/Renderer.cpp
 )
 
 if(MSVC)
