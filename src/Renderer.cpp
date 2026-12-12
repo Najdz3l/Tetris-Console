@@ -25,7 +25,7 @@ Renderer::~Renderer()
     std::cout << kShowCursor << std::flush;
 }
 
-void Renderer::draw(const Game &game)
+void Renderer::draw(const Game &)
 {
     // każde pole to 2 znaki, żeby plansza nie była spłaszczona
     const std::string border = "+" + std::string(kWidth * 2, '-') + "+\n";
