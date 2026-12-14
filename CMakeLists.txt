@@ -9,6 +9,7 @@ add_executable(tetris
     src/Game.cpp
     src/Renderer.cpp
     src/Terminal_linux.cpp
+    src/Tetromino.cpp
 )
 
 if(MSVC)
