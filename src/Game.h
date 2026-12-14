@@ -26,6 +26,9 @@ public:
 
     Tetromino getGhostTetromino() const;
 
+    void togglePause();
+    bool isPaused() const;
+
     const Board &getBoard() const;
     const Tetromino &getCurrentTetromino() const;
 
@@ -38,6 +41,7 @@ private:
     int lines_;
     int level_;
     bool gameOver_;
+    bool paused_;
 
     Tetromino generateRandomTetromino();
 

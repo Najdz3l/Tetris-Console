@@ -15,7 +15,8 @@ Game::Game()
       score_(0),
       lines_(0),
       level_(1),
-      gameOver_(false)
+      gameOver_(false),
+      paused_(false)
 {
 }
 
@@ -164,4 +165,14 @@ Tetromino Game::getGhostTetromino() const
         ghost = ghost.moved(0, 1);
     }
     return ghost;
+}
+
+void Game::togglePause()
+{
+    paused_ = !paused_;
+}
+
+bool Game::isPaused() const
+{
+    return paused_;
 }

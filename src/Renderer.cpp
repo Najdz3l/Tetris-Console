@@ -11,6 +11,7 @@ namespace
     const std::string kHideCursor = "\033[?25l";
     const std::string kShowCursor = "\033[?25h";
     const std::string kMoveCursorToTopLeft = "\033[H";
+    const std::string kClearBelow = "\033[J";
 
     const std::string kColors[7] = {
         "\033[36m",      // Błękitny (I)
@@ -93,12 +94,20 @@ void Renderer::draw(const Game &game)
         "Lines: " + std::to_string(lines) + "\n" +
         "Level: " + std::to_string(level) + "\n";
 
+    if (game.isPaused())
+    {
+        frame += std::string("\nPAUSED\n") +
+                 std::string("Press 'P' to resume\n");
+    }
+
     if (game.isGameOver())
     {
         frame +=
             std::string("\nGAME OVER\n") +
             std::string("Press 'Q' to quit\n");
     }
+
+    frame += kClearBelow;
 
     std::cout << frame << std::flush;
 }

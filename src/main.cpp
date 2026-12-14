@@ -31,6 +31,11 @@ int main()
 
         for (const Action &action : actions)
         {
+            if (game.isPaused() && action != Action::Pause && action != Action::Quit)
+            {
+                continue;
+            }
+
             switch (action)
             {
             case Action::Quit:
@@ -51,6 +56,9 @@ int main()
             case Action::Rotate:
                 game.rotate();
                 break;
+            case Action::Pause:
+                game.togglePause();
+                break;
             default:
                 break;
             }
@@ -62,6 +70,11 @@ int main()
         }
 
         auto now = std::chrono::steady_clock::now();
+        if (game.isPaused())
+        {
+            lastFall = now;
+        }
+
         if (!game.isGameOver() && std::chrono::duration_cast<std::chrono::milliseconds>(now - lastFall).count() >= game.dropIntervalMs())
         {
             game.tick();
