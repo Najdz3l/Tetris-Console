@@ -1,8 +1,13 @@
 #pragma once
 
 #include <vector>
-#include <termios.h>
 #include <optional>
+
+#ifdef _WIN32
+#include <windows.h>
+#else
+#include <termios.h>
+#endif
 
 enum class Action
 {
@@ -47,10 +52,17 @@ inline std::optional<Action> charToAction(char c)
 class Terminal
 {
 private:
+#ifdef _WIN32
+    DWORD originalConsoleMode_;
+#else
     termios originalTermios_;
+#endif
 
 public:
+    // Zmienia ustawienia terminala
     Terminal();
+
+    // Przywraca ustawienia terminala
     ~Terminal();
 
     std::vector<Action> poll(int timeoutMs);

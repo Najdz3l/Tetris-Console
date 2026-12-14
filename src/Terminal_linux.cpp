@@ -1,7 +1,6 @@
 #include "Terminal.h"
 
 #include <unistd.h>
-#include <termios.h>
 #include <poll.h>
 #include <cstdio>
 
@@ -21,7 +20,6 @@ Terminal::Terminal()
 
 Terminal::~Terminal()
 {
-    // Przywraca oryginalne ustawienia terminala
     tcsetattr(STDIN_FILENO, TCSANOW, &originalTermios_);
 }
 
