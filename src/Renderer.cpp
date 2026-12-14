@@ -11,6 +11,17 @@ namespace
     const std::string kHideCursor = "\033[?25l";
     const std::string kShowCursor = "\033[?25h";
     const std::string kMoveCursorToTopLeft = "\033[H";
+
+    const std::string kColors[7] = {
+        "\033[36m",      // Błękitny (I)
+        "\033[33m",      // Żółty (O)
+        "\033[35m",      // Fioletowy (T)
+        "\033[32m",      // Zielony (S)
+        "\033[31m",      // Czerwony (Z)
+        "\033[34m",      // Niebieski (J)
+        "\033[38;5;208m" // Pomarańczowy (L)
+    };
+    const std::string kResetColor = "\033[0m";
 }
 
 Renderer::Renderer()
@@ -39,17 +50,24 @@ void Renderer::draw(const Game &game)
         frame += '|';
         for (int x = 0; x < Board::kWidth; ++x)
         {
-            bool isFilled = board.cell(x, y) != 0;
+            int value = board.cell(x, y);
             for (const Cell &cell : cells)
             {
                 if (cell.x == x && cell.y == y)
                 {
-                    isFilled = true;
+                    value = static_cast<int>(game.getCurrentTetromino().getType()) + 1;
                     break;
                 }
             }
 
-            frame += isFilled ? "[]" : " .";
+            if (value == 0)
+            {
+                frame += " .";
+            }
+            else
+            {
+                frame += kColors[value - 1] + "[]" + kResetColor;
+            }
         }
         frame += "|\n";
     }
