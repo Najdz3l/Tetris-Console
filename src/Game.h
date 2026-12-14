@@ -24,6 +24,8 @@ public:
 
     int dropIntervalMs() const;
 
+    Tetromino getGhostTetromino() const;
+
     const Board &getBoard() const;
     const Tetromino &getCurrentTetromino() const;
 

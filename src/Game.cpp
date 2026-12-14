@@ -155,3 +155,13 @@ int Game::dropIntervalMs() const
 {
     return std::max(100, 500 - 40 * (level_ - 1));
 }
+
+Tetromino Game::getGhostTetromino() const
+{
+    Tetromino ghost = currentTetromino_;
+    while (board_.fits(ghost.moved(0, 1)))
+    {
+        ghost = ghost.moved(0, 1);
+    }
+    return ghost;
+}

@@ -40,6 +40,7 @@ void Renderer::draw(const Game &game)
 {
     const Board &board = game.getBoard();
     const auto cells = game.getCurrentTetromino().cells();
+    const auto ghostCells = game.getGhostTetromino().cells();
 
     // każde pole to 2 znaki, żeby plansza nie była spłaszczona
     static const std::string border = "+" + std::string(Board::kWidth * 2, '-') + "+\n";
@@ -62,7 +63,18 @@ void Renderer::draw(const Game &game)
 
             if (value == 0)
             {
-                frame += " .";
+                bool isGhost = false;
+
+                for (const Cell &cell : ghostCells)
+                {
+                    if (cell.x == x && cell.y == y)
+                    {
+                        isGhost = true;
+                        break;
+                    }
+                }
+
+                frame += isGhost ? "::" : " .";
             }
             else
             {
