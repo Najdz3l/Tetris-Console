@@ -59,6 +59,21 @@ void Game::hardDrop()
     lockAndContinue();
 }
 
+void Game::rotate()
+{
+    const Tetromino copy = currentTetromino_.rotated();
+
+    for (int dx : {0, -1, 1, -2, 2})
+    {
+        const Tetromino shifted = copy.moved(dx, 0);
+        if (board_.fits(shifted))
+        {
+            currentTetromino_ = shifted;
+            return;
+        }
+    }
+}
+
 const Board &Game::getBoard() const
 {
     return board_;

@@ -15,6 +15,7 @@ public:
     void moveRight();
     void softDrop();
     void hardDrop();
+    void rotate();
 
     const Board &getBoard() const;
     const Tetromino &getCurrentTetromino() const;

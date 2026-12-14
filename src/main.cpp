@@ -48,6 +48,9 @@ int main()
             case Action::HardDrop:
                 game.hardDrop();
                 break;
+            case Action::Rotate:
+                game.rotate();
+                break;
             default:
                 break;
             }
