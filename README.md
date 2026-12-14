@@ -4,7 +4,7 @@ Konsolowy Tetris napisany w C++17, działa na Linuksie i Windowsie.
 
 ## Uruchomienie
 
-**Windows:** pobierz i uruchom `dist/tetris.exe`.
+**Windows:** pobierz `tetris.exe` z [Releases](https://github.com/Najdz3l/Tetris-Console/releases/latest) i uruchom.
 
 **Linux** (wymaga CMake 3.16+ i kompilatora C++17):
 
@@ -32,7 +32,7 @@ cmake --build build
 | Punkty      | 40 | 100 | 300 | 1200 |
 
 Punkty za linie mnoży się przez poziom. Co 10 linii poziom rośnie i klocki spadają szybciej.
-Szybsze opadanie daje 1 punkt za pole, zrzucenie 2 punkty.
+Szybsze opadanie daje 1 punkt za pole, zrzucenie 2 punkty za pole.
 
 ## Struktura
 
