@@ -21,6 +21,44 @@ void Game::tick()
     }
 }
 
+void Game::moveLeft()
+{
+    const Tetromino copy = currentTetromino_.moved(-1, 0);
+    if (board_.fits(copy))
+    {
+        currentTetromino_ = copy;
+    }
+}
+
+void Game::moveRight()
+{
+    const Tetromino copy = currentTetromino_.moved(1, 0);
+    if (board_.fits(copy))
+    {
+        currentTetromino_ = copy;
+    }
+}
+
+void Game::softDrop()
+{
+    const Tetromino copy = currentTetromino_.moved(0, 1);
+    if (board_.fits(copy))
+    {
+        currentTetromino_ = copy;
+    }
+}
+
+void Game::hardDrop()
+{
+    Tetromino copy = currentTetromino_;
+    while (board_.fits(copy.moved(0, 1)))
+    {
+        copy = copy.moved(0, 1);
+    }
+    currentTetromino_ = copy;
+    lockAndContinue();
+}
+
 const Board &Game::getBoard() const
 {
     return board_;

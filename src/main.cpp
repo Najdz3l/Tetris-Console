@@ -15,6 +15,9 @@ void handleSigint(int)
 
 int main()
 {
+    // Ustawienie obsługi sygnału SIGINT (Ctrl+C)
+    std::signal(SIGINT, handleSigint);
+
     bool running = true;
     Terminal terminal;
     Game game;
@@ -28,9 +31,29 @@ int main()
 
         for (const Action &action : actions)
         {
-            if (action == Action::Quit)
+            switch (action)
             {
+            case Action::Quit:
                 running = false;
+                break;
+            case Action::Left:
+                game.moveLeft();
+                break;
+            case Action::Right:
+                game.moveRight();
+                break;
+            case Action::SoftDrop:
+                game.softDrop();
+                break;
+            case Action::HardDrop:
+                game.hardDrop();
+                break;
+            default:
+                break;
+            }
+
+            if (!running)
+            {
                 break;
             }
         }

@@ -11,6 +11,11 @@ public:
     Game();
     void tick();
 
+    void moveLeft();
+    void moveRight();
+    void softDrop();
+    void hardDrop();
+
     const Board &getBoard() const;
     const Tetromino &getCurrentTetromino() const;
 
