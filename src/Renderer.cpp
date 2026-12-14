@@ -3,10 +3,10 @@
 #include <iostream>
 #include <string>
 
+#include "Board.h"
+
 namespace
 {
-    constexpr int kWidth = 10;
-    constexpr int kHeight = 20;
     const std::string kClearScreen = "\033[2J";
     const std::string kHideCursor = "\033[?25l";
     const std::string kShowCursor = "\033[?25h";
@@ -28,13 +28,13 @@ Renderer::~Renderer()
 void Renderer::draw(const Game &)
 {
     // każde pole to 2 znaki, żeby plansza nie była spłaszczona
-    const std::string border = "+" + std::string(kWidth * 2, '-') + "+\n";
+    const std::string border = "+" + std::string(Board::kWidth * 2, '-') + "+\n";
 
     std::string frame = kMoveCursorToTopLeft + border;
-    for (int y = 0; y < kHeight; ++y)
+    for (int y = 0; y < Board::kHeight; ++y)
     {
         frame += '|';
-        for (int x = 0; x < kWidth; ++x)
+        for (int x = 0; x < Board::kWidth; ++x)
         {
             frame += " .";
         }
