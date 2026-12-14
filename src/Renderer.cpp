@@ -55,5 +55,13 @@ void Renderer::draw(const Game &game)
     }
     frame += border;
 
+    const int score = game.getScore();
+    const int lines = game.getLines();
+    const int level = game.getLevel();
+    frame +=
+        "Score: " + std::to_string(score) + "\n" +
+        "Lines: " + std::to_string(lines) + "\n" +
+        "Level: " + std::to_string(level) + "\n";
+
     std::cout << frame << std::flush;
 }

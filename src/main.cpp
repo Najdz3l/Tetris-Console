@@ -62,7 +62,7 @@ int main()
         }
 
         auto now = std::chrono::steady_clock::now();
-        if (std::chrono::duration_cast<std::chrono::milliseconds>(now - lastFall).count() >= 500)
+        if (std::chrono::duration_cast<std::chrono::milliseconds>(now - lastFall).count() >= game.dropIntervalMs())
         {
             game.tick();
             lastFall = now;

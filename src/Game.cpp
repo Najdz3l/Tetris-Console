@@ -1,10 +1,20 @@
 #include "./Game.h"
 
+#include <algorithm>
+
+namespace
+{
+    constexpr int kLinesScores[5] = {0, 40, 100, 300, 1200};
+}
+
 Game::Game()
     : rng_(std::random_device{}()),
       board_(),
       currentTetromino_(generateRandomTetromino()),
-      nextTetromino_(generateRandomTetromino())
+      nextTetromino_(generateRandomTetromino()),
+      score_(0),
+      lines_(0),
+      level_(1)
 {
 }
 
@@ -45,6 +55,7 @@ void Game::softDrop()
     if (board_.fits(copy))
     {
         currentTetromino_ = copy;
+        score_ += 1;
     }
 }
 
@@ -54,6 +65,7 @@ void Game::hardDrop()
     while (board_.fits(copy.moved(0, 1)))
     {
         copy = copy.moved(0, 1);
+        score_ += 2;
     }
     currentTetromino_ = copy;
     lockAndContinue();
@@ -101,5 +113,35 @@ void Game::spawnTetromino()
 void Game::lockAndContinue()
 {
     board_.lock(currentTetromino_);
+    int linesCleared = board_.clearLines();
+    updateScore(linesCleared);
     spawnTetromino();
+}
+
+int Game::getScore() const
+{
+    return score_;
+}
+
+int Game::getLines() const
+{
+    return lines_;
+}
+
+int Game::getLevel() const
+{
+    return level_;
+}
+
+void Game::updateScore(int n)
+{
+    score_ += kLinesScores[n] * level_;
+    lines_ += n;
+
+    level_ = lines_ / 10 + 1;
+}
+
+int Game::dropIntervalMs() const
+{
+    return std::max(100, 500 - 40 * (level_ - 1));
 }

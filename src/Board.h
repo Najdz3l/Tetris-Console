@@ -17,6 +17,10 @@ public:
     // Zwraca co leży w danym polu planszy (0 = puste, 1 = zajęte)
     int cell(int x, int y) const;
 
+    // Usuwa pełne linie z planszy i przesuwa powyższe w dół
+    // Zwraca liczbę usuniętych linii
+    int clearLines();
+
 private:
     int grid_[Board::kHeight][Board::kWidth] = {{0}};
 };

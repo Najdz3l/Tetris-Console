@@ -17,6 +17,12 @@ public:
     void hardDrop();
     void rotate();
 
+    int getScore() const;
+    int getLines() const;
+    int getLevel() const;
+
+    int dropIntervalMs() const;
+
     const Board &getBoard() const;
     const Tetromino &getCurrentTetromino() const;
 
@@ -25,6 +31,9 @@ private:
     Board board_;
     Tetromino currentTetromino_;
     Tetromino nextTetromino_;
+    int score_;
+    int lines_;
+    int level_;
 
     Tetromino generateRandomTetromino();
 
@@ -33,4 +42,6 @@ private:
 
     // Zamraża aktualne Tetromino na planszy i spawnuje nowe
     void lockAndContinue();
+
+    void updateScore(int n);
 };
