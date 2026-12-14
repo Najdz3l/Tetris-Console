@@ -25,7 +25,7 @@ int main()
 
     auto lastFall = std::chrono::steady_clock::now();
 
-    while (running && !interrupted)
+    while (running && !interrupted && !game.isGameOver())
     {
         std::vector<Action> actions = terminal.poll(16);
 
@@ -55,20 +55,33 @@ int main()
                 break;
             }
 
-            if (!running)
+            if (!running || interrupted || game.isGameOver())
             {
                 break;
             }
         }
 
         auto now = std::chrono::steady_clock::now();
-        if (std::chrono::duration_cast<std::chrono::milliseconds>(now - lastFall).count() >= game.dropIntervalMs())
+        if (!game.isGameOver() && std::chrono::duration_cast<std::chrono::milliseconds>(now - lastFall).count() >= game.dropIntervalMs())
         {
             game.tick();
             lastFall = now;
         }
 
         renderer.draw(game);
+    }
+
+    while (game.isGameOver() && running && !interrupted)
+    {
+        std::vector<Action> actions = terminal.poll(16);
+        for (const Action &action : actions)
+        {
+            if (action == Action::Quit)
+            {
+                running = false;
+                break;
+            }
+        }
     }
 
     return 0;

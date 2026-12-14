@@ -63,5 +63,12 @@ void Renderer::draw(const Game &game)
         "Lines: " + std::to_string(lines) + "\n" +
         "Level: " + std::to_string(level) + "\n";
 
+    if (game.isGameOver())
+    {
+        frame +=
+            std::string("\nGAME OVER\n") +
+            std::string("Press 'Q' to quit\n");
+    }
+
     std::cout << frame << std::flush;
 }

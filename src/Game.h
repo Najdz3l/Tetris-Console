@@ -20,6 +20,7 @@ public:
     int getScore() const;
     int getLines() const;
     int getLevel() const;
+    bool isGameOver() const;
 
     int dropIntervalMs() const;
 
@@ -34,6 +35,7 @@ private:
     int score_;
     int lines_;
     int level_;
+    bool gameOver_;
 
     Tetromino generateRandomTetromino();
 

@@ -14,7 +14,8 @@ Game::Game()
       nextTetromino_(generateRandomTetromino()),
       score_(0),
       lines_(0),
-      level_(1)
+      level_(1),
+      gameOver_(false)
 {
 }
 
@@ -107,6 +108,10 @@ Tetromino Game::generateRandomTetromino()
 void Game::spawnTetromino()
 {
     currentTetromino_ = nextTetromino_;
+    if (!board_.fits(currentTetromino_))
+    {
+        gameOver_ = true;
+    }
     nextTetromino_ = generateRandomTetromino();
 }
 
@@ -131,6 +136,11 @@ int Game::getLines() const
 int Game::getLevel() const
 {
     return level_;
+}
+
+bool Game::isGameOver() const
+{
+    return gameOver_;
 }
 
 void Game::updateScore(int n)
