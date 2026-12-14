@@ -47,7 +47,7 @@ inline std::optional<Action> charToAction(char c)
 class Terminal
 {
 private:
-    termios originalTermios;
+    termios originalTermios_;
 
 public:
     Terminal();

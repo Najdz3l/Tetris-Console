@@ -55,11 +55,11 @@ namespace
     };
 }
 
-Tetromino::Tetromino(Type type) : type(type), rotation(0), x(0), y(0) {}
+Tetromino::Tetromino(Type type) : type_(type), rotation_(0), x_(0), y_(0) {}
 
 Type Tetromino::getType() const
 {
-    return type;
+    return type_;
 }
 
 std::array<Cell, 4> Tetromino::cells() const
@@ -67,8 +67,8 @@ std::array<Cell, 4> Tetromino::cells() const
     std::array<Cell, 4> result;
     for (int i = 0; i < 4; ++i)
     {
-        Cell cell = kShapes[static_cast<int>(type)][rotation][i];
-        result[i] = {x + cell.x, y + cell.y};
+        Cell cell = kShapes[static_cast<int>(type_)][rotation_][i];
+        result[i] = {x_ + cell.x, y_ + cell.y};
     }
 
     return result;
@@ -77,8 +77,8 @@ std::array<Cell, 4> Tetromino::cells() const
 Tetromino Tetromino::moved(int dx, int dy) const
 {
     Tetromino copy = *this;
-    copy.x = copy.x + dx;
-    copy.y = copy.y + dy;
+    copy.x_ = copy.x_ + dx;
+    copy.y_ = copy.y_ + dy;
 
     return copy;
 }
@@ -86,7 +86,7 @@ Tetromino Tetromino::moved(int dx, int dy) const
 Tetromino Tetromino::rotated() const
 {
     Tetromino copy = *this;
-    copy.rotation = (copy.rotation + 1) % 4;
+    copy.rotation_ = (copy.rotation_ + 1) % 4;
 
     return copy;
 }

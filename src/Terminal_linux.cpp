@@ -8,10 +8,10 @@
 Terminal::Terminal()
 {
     // Pobiera obecne ustawienia terminala do zmiennej originalTermios
-    tcgetattr(STDIN_FILENO, &originalTermios);
+    tcgetattr(STDIN_FILENO, &originalTermios_);
 
     // Tworzenie kopii ustawień terminala
-    termios rawTermios = originalTermios;
+    termios rawTermios = originalTermios_;
 
     // Wyłączenie 'enter' i 'echo' w terminalu
     rawTermios.c_lflag &= ~(ECHO | ICANON);
@@ -22,7 +22,7 @@ Terminal::Terminal()
 Terminal::~Terminal()
 {
     // Przywraca oryginalne ustawienia terminala
-    tcsetattr(STDIN_FILENO, TCSANOW, &originalTermios);
+    tcsetattr(STDIN_FILENO, TCSANOW, &originalTermios_);
 }
 
 std::vector<Action> Terminal::poll(int timeoutMs)

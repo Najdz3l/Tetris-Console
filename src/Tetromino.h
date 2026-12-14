@@ -22,10 +22,10 @@ struct Cell
 class Tetromino
 {
 private:
-    Type type;
-    int rotation; // 0-3
-    int x;
-    int y;
+    Type type_;
+    int rotation_; // 0-3
+    int x_;
+    int y_;
 
 public:
     Tetromino(Type type);
