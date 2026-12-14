@@ -55,7 +55,7 @@ namespace
     };
 }
 
-Tetromino::Tetromino(Type type) : type_(type), rotation_(0), x_(0), y_(0) {}
+Tetromino::Tetromino(Type type) : type_(type), rotation_(0), x_(3), y_(0) {}
 
 Type Tetromino::getType() const
 {

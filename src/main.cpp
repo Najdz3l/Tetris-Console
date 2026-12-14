@@ -1,52 +1,33 @@
 #include <iostream>
+#include <chrono>
+#include <csignal>
 
 #include "Game.h"
 #include "Renderer.h"
 #include "Terminal.h"
 
-void actionName(Action action)
+volatile std::sig_atomic_t interrupted = 0;
+
+void handleSigint(int)
 {
-    switch (action)
-    {
-    case Action::Left:
-        std::cout << "Left" << std::endl;
-        break;
-    case Action::Right:
-        std::cout << "Right" << std::endl;
-        break;
-    case Action::Rotate:
-        std::cout << "Rotate" << std::endl;
-        break;
-    case Action::SoftDrop:
-        std::cout << "SoftDrop" << std::endl;
-        break;
-    case Action::HardDrop:
-        std::cout << "HardDrop" << std::endl;
-        break;
-    case Action::Pause:
-        std::cout << "Pause" << std::endl;
-        break;
-    case Action::Quit:
-        std::cout << "Quit" << std::endl;
-        break;
-    default:
-        break;
-    }
+    interrupted = 1;
 }
 
 int main()
 {
     bool running = true;
     Terminal terminal;
+    Game game;
+    Renderer renderer;
 
-    while (running)
+    auto lastFall = std::chrono::steady_clock::now();
+
+    while (running && !interrupted)
     {
         std::vector<Action> actions = terminal.poll(16);
 
         for (const Action &action : actions)
         {
-            actionName(action);
-
             if (action == Action::Quit)
             {
                 running = false;
@@ -54,9 +35,14 @@ int main()
             }
         }
 
-        // Game game;
-        // Renderer renderer;
-        // renderer.draw(game);
+        auto now = std::chrono::steady_clock::now();
+        if (std::chrono::duration_cast<std::chrono::milliseconds>(now - lastFall).count() >= 500)
+        {
+            game.tick();
+            lastFall = now;
+        }
+
+        renderer.draw(game);
     }
 
     return 0;

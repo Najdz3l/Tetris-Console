@@ -25,10 +25,13 @@ Renderer::~Renderer()
     std::cout << kShowCursor << std::flush;
 }
 
-void Renderer::draw(const Game &)
+void Renderer::draw(const Game &game)
 {
+    const Board &board = game.getBoard();
+    const auto cells = game.getCurrentTetromino().cells();
+
     // każde pole to 2 znaki, żeby plansza nie była spłaszczona
-    const std::string border = "+" + std::string(Board::kWidth * 2, '-') + "+\n";
+    static const std::string border = "+" + std::string(Board::kWidth * 2, '-') + "+\n";
 
     std::string frame = kMoveCursorToTopLeft + border;
     for (int y = 0; y < Board::kHeight; ++y)
@@ -36,7 +39,17 @@ void Renderer::draw(const Game &)
         frame += '|';
         for (int x = 0; x < Board::kWidth; ++x)
         {
-            frame += " .";
+            bool isFilled = board.cell(x, y) != 0;
+            for (const Cell &cell : cells)
+            {
+                if (cell.x == x && cell.y == y)
+                {
+                    isFilled = true;
+                    break;
+                }
+            }
+
+            frame += isFilled ? "[]" : " .";
         }
         frame += "|\n";
     }
